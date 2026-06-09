@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QAmber AI · Core Intelligence Blueprint</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#f7f8fc; --card:#ffffff; --line:#eceef5; --line2:#dfe2ee;
+  --ink:#15161d; --ink2:#565a6e; --ink3:#9296a8;
+  --violet:#6d5efc; --violet-soft:#efedff;
+  --coral:#ff7a59; --coral-soft:#fff0eb;
+  --teal:#13c2a3; --teal-soft:#e4faf5;
+  --amber:#ffab1d; --amber-soft:#fff4e0; --amber-deep:#f59000;
+  --blue:#3b82f6; --blue-soft:#e8f1ff;
+  --loc-term:#3a3d4d; --loc-term-bg:#eef0f6;
+  --loc-vscode:#0a86b8; --loc-vscode-bg:#e2f4fb;
+  --loc-chat:#e0612f; --loc-chat-bg:#fff0e9;
+  --loc-file:#7c5cfc; --loc-file-bg:#f0ecff;
+  --loc-browser:#13a87f; --loc-browser-bg:#e3f8f1;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg); font-family:'Plus Jakarta Sans',sans-serif; color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+#prog{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--amber),var(--coral),var(--violet)); z-index:200; transition:width .1s;}
+
+/* ===== BROAD HERO ===== */
+.hero{position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(900px 500px at 78% -10%, rgba(255,171,29,.55), transparent 60%),
+    radial-gradient(800px 520px at 12% 0%, rgba(109,94,252,.6), transparent 60%),
+    radial-gradient(700px 600px at 60% 125%, rgba(255,122,89,.45), transparent 55%),
+    linear-gradient(135deg,#150f2e 0%, #241a4d 45%, #3a2168 100%);
+  padding:64px 32px 70px;}
+.hero::before{content:''; position:absolute; inset:0; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px; -webkit-mask-image:radial-gradient(circle at 50% 35%, #000, transparent 82%); mask-image:radial-gradient(circle at 50% 35%, #000, transparent 82%);}
+.spark{position:absolute; border-radius:50%; background:#fff; opacity:.5; animation:twinkle 3.5s infinite ease-in-out; z-index:1;}
+@keyframes twinkle{0%,100%{opacity:.15; transform:scale(.6);}50%{opacity:.8; transform:scale(1);}}
+.hero-in{max-width:1040px; margin:0 auto; position:relative; z-index:3;}
+.hero-center{text-align:center;}
+.logo{filter:drop-shadow(0 6px 16px rgba(255,171,29,.45)); animation:floaty 4s ease-in-out infinite;}
+.logo-xl{width:96px; height:96px; margin-bottom:18px;}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-7px) rotate(-3deg);}}
+
+/* GIANT CENTRED BRAND */
+.brand-mega{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(56px,11vw,118px); line-height:.95; letter-spacing:-4px; color:#fff; margin:0 0 14px; text-shadow:0 10px 50px rgba(109,94,252,.5);}
+.brand-mega .amber{background:linear-gradient(115deg,#ffe29b,#ffab1d 55%,#ff8a3d); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:shimmer 4.5s linear infinite;}
+.brand-core{display:flex; align-items:center; justify-content:center; gap:16px; font-family:'JetBrains Mono',monospace; font-size:clamp(13px,2.4vw,21px); font-weight:700; letter-spacing:clamp(6px,1.6vw,14px); color:#ffd9a8; text-transform:uppercase; margin-bottom:30px; text-shadow:0 0 24px rgba(255,171,29,.55);}
+.brand-core .core-line{display:inline-block; height:1.5px; width:clamp(28px,7vw,80px); background:linear-gradient(90deg,transparent,rgba(255,217,168,.8)); border-radius:2px;}
+.brand-core .core-line:last-child{background:linear-gradient(90deg,rgba(255,217,168,.8),transparent);}
+.hero-headline{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(18px,3.2vw,28px); letter-spacing:-.5px; color:rgba(255,255,255,.92); margin-bottom:12px;}
+.hero-headline .grad{background:linear-gradient(110deg,#ffd066,#ff9a6b,#c9b6ff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:shimmer 5s linear infinite;}
+@keyframes shimmer{to{background-position:200% center;}}
+.lede{font-size:15.5px; color:rgba(255,255,255,.75); max-width:600px; margin:0 auto; line-height:1.7;}
+.stats{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:32px;}
+.stat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:16px; padding:14px 22px; min-width:106px; backdrop-filter:blur(6px); transition:.2s;}
+.stat:hover{transform:translateY(-3px); background:rgba(255,255,255,.14);}
+.stat .num{font-family:'Bricolage Grotesque',sans-serif; font-size:30px; font-weight:800; line-height:1;}
+.stat .lab{font-size:10.5px; font-family:'JetBrains Mono',monospace; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:1px; margin-top:5px;}
+.s1 .num{color:#ffd066;} .s2 .num{color:#ff9a6b;} .s3 .num{color:#7fe7d2;} .s4 .num{color:#c9b6ff;}
+.scroll-hint{text-align:center; margin-top:34px; color:rgba(255,255,255,.55); font-size:11px; font-family:'JetBrains Mono',monospace; letter-spacing:1.5px;}
+.scroll-hint .arr{display:block; font-size:18px; margin-top:6px; animation:bob 1.8s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0); opacity:.5;}50%{transform:translateY(6px); opacity:1;}}
+
+/* ===== AI BUG-HUNT BACKGROUND ===== */
+.bug-field{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden;}
+.bug{position:absolute; font-size:20px; opacity:0; will-change:transform; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
+.bug .bug-emoji{display:inline-block; animation:bugWiggle 1.1s ease-in-out infinite;}
+@keyframes bugWiggle{0%,100%{transform:rotate(-9deg);}50%{transform:rotate(9deg);}}
+.bug.alive{animation:bugDrift var(--dur,9s) linear forwards;}
+@keyframes bugDrift{0%{opacity:0; transform:translate(0,0);}8%{opacity:.95;}88%{opacity:.95;}100%{opacity:0; transform:translate(var(--dx,120px),var(--dy,60px));}}
+/* AI detection: crosshair lock-on */
+.bug .lock{position:absolute; inset:-12px; border:1.5px solid rgba(94,224,196,0); border-radius:50%; opacity:0;}
+.bug .lock::before,.bug .lock::after{content:''; position:absolute; background:rgba(94,224,196,0);}
+.bug.detected .lock{opacity:1; border-color:#5ee0c4; animation:lockOn .5s ease;}
+.bug.detected .lock::before{left:50%; top:-7px; width:1.5px; height:7px; background:#5ee0c4;}
+.bug.detected .lock::after{top:50%; left:-7px; height:1.5px; width:7px; background:#5ee0c4;}
+@keyframes lockOn{0%{transform:scale(2.4); opacity:0;}60%{opacity:1;}100%{transform:scale(1);}}
+.bug .tagline{position:absolute; left:50%; top:-26px; transform:translateX(-50%); white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:700; letter-spacing:1px; color:#5ee0c4; background:rgba(10,25,22,.75); border:1px solid rgba(94,224,196,.5); border-radius:5px; padding:2px 7px; opacity:0;}
+.bug.detected .tagline{opacity:1; animation:tagIn .35s ease;}
+@keyframes tagIn{from{opacity:0; transform:translate(-50%,4px);}to{opacity:1; transform:translate(-50%,0);}}
+.bug.fixed .bug-emoji{animation:none;}
+.bug.fixed{animation:bugFixed .8s ease forwards !important;}
+@keyframes bugFixed{0%{opacity:1; transform:scale(1);}45%{transform:scale(1.35);}100%{opacity:0; transform:scale(.2) rotate(40deg);}}
+.bug .pop{position:absolute; inset:-10px; border-radius:50%; border:2px solid #5ee0c4; opacity:0; pointer-events:none;}
+.bug.fixed .pop{animation:popRing .7s ease;}
+@keyframes popRing{0%{opacity:.9; transform:scale(.4);}100%{opacity:0; transform:scale(2.2);}}
+/* radar sweep behind brand */
+.radar{position:absolute; left:50%; top:46%; width:min(150vw,1300px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; z-index:1; pointer-events:none; opacity:.5;
+  background:conic-gradient(from 0deg, rgba(94,224,196,.0) 0deg, rgba(94,224,196,.0) 318deg, rgba(94,224,196,.16) 348deg, rgba(94,224,196,.4) 360deg);
+  animation:radarSpin 7s linear infinite;
+  -webkit-mask-image:radial-gradient(circle, transparent 14%, #000 15%, #000 52%, transparent 53%); mask-image:radial-gradient(circle, transparent 14%, #000 15%, #000 52%, transparent 53%);}
+@keyframes radarSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+/* vertical scanline sweep */
+.scanline{position:absolute; top:0; bottom:0; width:130px; z-index:2; pointer-events:none; opacity:.55;
+  background:linear-gradient(90deg, transparent, rgba(125,231,210,.12) 45%, rgba(125,231,210,.4) 50%, rgba(125,231,210,.12) 55%, transparent);
+  animation:scanSweep 9s ease-in-out infinite;}
+@keyframes scanSweep{0%{left:-15%;}50%{left:100%;}100%{left:-15%;}}
+
+/* ===== ANIMATED ARCHITECTURE ===== */
+.sim-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 18px; margin-bottom:26px; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.sim-play{display:inline-flex; align-items:center; gap:8px; background:var(--violet); color:#fff; border:none; cursor:pointer; font-weight:700; font-size:13px; padding:10px 18px; border-radius:11px; transition:.2s; font-family:'Plus Jakarta Sans',sans-serif;}
+.sim-play:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(109,94,252,.35);}
+.sim-status{flex:1; min-width:200px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink2);}
+.sim-status b{color:var(--violet);}
+.sim-dots{display:flex; gap:5px;}
+.sim-dots i{width:8px; height:8px; border-radius:50%; background:var(--line2); transition:.3s;}
+.sim-dots i.on{background:var(--violet); transform:scale(1.3);}
+.pipe{position:relative; padding-left:8px;}
+.pipe-line{position:absolute; left:34px; top:30px; bottom:30px; width:3px; background:var(--line2); border-radius:3px; overflow:hidden;}
+.pipe-fill{position:absolute; left:0; top:0; width:100%; height:0; background:linear-gradient(var(--amber),var(--coral),var(--violet),var(--teal),var(--blue)); transition:height .6s ease;}
+.sim-token{position:absolute; left:26px; top:8px; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--violet); display:flex; align-items:center; justify-content:center; font-size:11px; z-index:5; transition:top .55s cubic-bezier(.4,0,.2,1); box-shadow:0 0 0 6px rgba(109,94,252,.18);}
+.layer{position:relative; display:flex; gap:16px; padding:0 0 18px 0; align-items:flex-start;}
+.layer-icon{width:54px; height:54px; flex-shrink:0; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:24px; background:var(--card); border:1px solid var(--line); z-index:3; transition:.35s; position:relative;}
+.layer-body{flex:1; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 18px; transition:.35s; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.layer-body h3{font-size:15.5px; font-weight:700; margin-bottom:2px; display:flex; align-items:center; gap:8px;}
+.layer-body .sub{font-size:12.5px; color:var(--ink3); margin-bottom:10px;}
+.inside{display:flex; flex-wrap:wrap; gap:7px;}
+.inside .chip{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-family:'JetBrains Mono',monospace; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:5px 10px; color:var(--ink2); transition:.3s; opacity:.85;}
+.inside .chip .ci{font-size:13px;}
+.layer.firing .layer-icon{transform:scale(1.12) rotate(-4deg); box-shadow:0 8px 24px rgba(109,94,252,.3);}
+.layer.firing .layer-body{border-color:var(--violet); box-shadow:0 0 0 3px var(--violet-soft), 0 10px 28px rgba(109,94,252,.12); transform:translateX(4px);}
+.layer.firing .inside .chip{opacity:1; border-color:var(--violet); animation:chipPop .4s ease backwards;}
+.layer.firing .inside .chip:nth-child(2){animation-delay:.08s;} .layer.firing .inside .chip:nth-child(3){animation-delay:.16s;} .layer.firing .inside .chip:nth-child(4){animation-delay:.24s;}
+@keyframes chipPop{from{transform:scale(.8); opacity:0;}to{transform:scale(1); opacity:1;}}
+.layer.done .layer-icon{border-color:var(--teal); background:var(--teal-soft);}
+.layer.done .layer-icon::after{content:'✓'; position:absolute; right:-5px; top:-5px; width:18px; height:18px; background:var(--teal); color:#fff; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; border:2px solid var(--card);}
+.layer[data-c="amber"] .layer-icon{color:var(--amber-deep);} .layer[data-c="violet"] .layer-icon{color:var(--violet);}
+.layer[data-c="coral"] .layer-icon{color:var(--coral);} .layer[data-c="teal"] .layer-icon{color:#0d8a73;}
+.layer[data-c="blue"] .layer-icon{color:var(--blue);}
+
+/* sim v2: live console */
+.sim-log{background:#12141d; border:1px solid #23263a; border-radius:14px; padding:12px 16px; margin:-12px 0 26px; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.85; color:#9aa0b8; height:96px; overflow-y:auto; box-shadow:inset 0 2px 10px rgba(0,0,0,.3);}
+.sim-log .ln{display:block; opacity:0; animation:logIn .25s forwards;}
+.sim-log .ln::before{content:'❯ '; color:#4a4f68;}
+.sim-log .ok{color:#5ee0c4;} .sim-log .ai{color:#c4aaff;} .sim-log .warn{color:#ffc861;} .sim-log .err{color:#ff9b8a;}
+@keyframes logIn{to{opacity:1;}}
+/* sim v2: chip-by-chip activity */
+.inside .chip.hot{background:var(--violet); border-color:var(--violet); color:#fff; transform:scale(1.05); box-shadow:0 4px 14px rgba(109,94,252,.35);}
+.inside .chip.done-chip{border-color:var(--teal); color:#0d8a73; background:var(--teal-soft); opacity:1;}
+.inside .chip{transition:.25s;}
+/* sim v2: artifact tag travelling with the token */
+.tok-tag{position:absolute; left:66px; top:8px; z-index:6; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700; letter-spacing:.5px; color:#5ee0c4; background:#12141d; border:1px solid rgba(94,224,196,.45); border-radius:6px; padding:3px 8px; white-space:nowrap; transition:top .55s cubic-bezier(.4,0,.2,1), opacity .3s; opacity:0; pointer-events:none; box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.tok-tag.show{opacity:1;}
+.tok-tag::before{content:''; position:absolute; left:-5px; top:50%; transform:translateY(-50%) rotate(45deg); width:7px; height:7px; background:#12141d; border-left:1px solid rgba(94,224,196,.45); border-bottom:1px solid rgba(94,224,196,.45);}
+@media(max-width:560px){ .tok-tag{display:none;} }
+/* sim v2: self-heal moment inside the Healer layer */
+.heal-event{display:flex; align-items:center; gap:9px; margin-top:11px; padding:8px 12px; border-radius:10px; border:1px dashed var(--coral); background:var(--coral-soft); font-family:'JetBrains Mono',monospace; font-size:11px; color:#d4522e; opacity:0; max-height:0; overflow:hidden; transition:.4s;}
+.heal-event.show{opacity:1; max-height:60px;}
+.heal-event .he-bug{font-size:15px; display:inline-block; animation:bugWiggle 1s infinite;}
+.heal-event .he-aim{width:20px; height:20px; border:1.5px solid #d4522e; border-radius:50%; position:relative; flex-shrink:0; animation:aimPulse 1s infinite;}
+.heal-event .he-aim::before{content:''; position:absolute; left:50%; top:-5px; width:1.5px; height:5px; background:#d4522e; transform:translateX(-50%);}
+.heal-event .he-aim::after{content:''; position:absolute; top:50%; left:-5px; width:5px; height:1.5px; background:#d4522e; transform:translateY(-50%);}
+@keyframes aimPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
+.heal-event.healed{border-color:var(--teal); background:var(--teal-soft); color:#0d8a73;}
+.heal-event.healed .he-bug{animation:none;}
+.heal-event.healed .he-aim{border-color:#0d8a73; animation:none;}
+.heal-event.healed .he-aim::before,.heal-event.healed .he-aim::after{background:#0d8a73;}
+
+/* LEGEND */
+.legend{max-width:1040px; margin:24px auto 0; padding:0 32px;}
+.legend-box{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 22px; box-shadow:0 4px 24px rgba(20,22,40,.04);}
+.legend-box h4{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink3); margin-bottom:14px;}
+.legend-row{display:flex; flex-wrap:wrap; gap:10px 18px;}
+.loc-key{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink2);}
+.loc-pill{display:inline-flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.5px; padding:4px 9px; border-radius:7px; text-transform:uppercase;}
+.lp-term{background:var(--loc-term-bg); color:var(--loc-term);}
+.lp-vscode{background:var(--loc-vscode-bg); color:var(--loc-vscode);}
+.lp-chat{background:var(--loc-chat-bg); color:var(--loc-chat);}
+.lp-file{background:var(--loc-file-bg); color:var(--loc-file);}
+.lp-browser{background:var(--loc-browser-bg); color:var(--loc-browser);}
+
+/* NAV */
+.nav{position:sticky; top:0; z-index:100; background:rgba(247,248,252,.85); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); margin-top:28px;}
+.nav-in{max-width:1040px; margin:0 auto; display:flex; gap:4px; overflow-x:auto; padding:10px 20px;}
+.nav-b{flex-shrink:0; padding:9px 14px; background:none; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:13px; color:var(--ink3); border-radius:11px; transition:.2s; white-space:nowrap;}
+.nav-b:hover{color:var(--ink); background:var(--card);}
+.nav-b.active{color:#fff; background:var(--violet); box-shadow:0 4px 14px rgba(109,94,252,.32);}
+
+.wrap{max-width:1040px; margin:0 auto; padding:46px 32px 90px;}
+.sec{display:none;}
+.sec.active{display:block;}
+.sec.active > *{animation:rise .5s ease backwards;}
+.sec.active > *:nth-child(2){animation-delay:.05s;}
+.sec.active > *:nth-child(3){animation-delay:.1s;}
+.sec.active > *:nth-child(4){animation-delay:.15s;}
+@keyframes rise{from{opacity:0; transform:translateY(14px);}to{opacity:1; transform:translateY(0);}}
+
+.sh{margin-bottom:30px;}
+.sh .n{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; color:var(--violet); background:var(--violet-soft); padding:4px 10px; border-radius:7px; margin-bottom:12px;}
+.sh h2{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:34px; letter-spacing:-1px; margin-bottom:8px;}
+.sh p{font-size:15px; color:var(--ink2); max-width:700px;}
+
+/* CODE BLOCK */
+.cb{margin:14px 0; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.cb-head{display:flex; align-items:center; gap:10px; padding:10px 15px; border-bottom:1px solid var(--line); font-size:12px;}
+.cb-head .where{display:inline-flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.5px; padding:5px 10px; border-radius:8px; text-transform:uppercase;}
+.cb-head .what{color:var(--ink3); font-size:12px;}
+.h-term{background:var(--loc-term-bg);} .h-term .where{background:var(--loc-term); color:#fff;}
+.h-vscode{background:var(--loc-vscode-bg);} .h-vscode .where{background:var(--loc-vscode); color:#fff;}
+.h-chat{background:var(--loc-chat-bg);} .h-chat .where{background:var(--loc-chat); color:#fff;}
+.h-file{background:var(--loc-file-bg);} .h-file .where{background:var(--loc-file); color:#fff;}
+.h-browser{background:var(--loc-browser-bg);} .h-browser .where{background:var(--loc-browser); color:#fff;}
+.cb pre{background:#191b26; color:#e9eaf2; padding:16px 18px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:1.75; margin:0;}
+.cb.chat pre{background:#fff8f4; color:#3a2a1f;}
+.cb.chat .nlp{color:#c2410c; font-weight:600;}
+.c{color:#8a8e9e;} .cmd{color:#5ee0c4;} .str{color:#ffc861;} .kw{color:#c4aaff;} .fn{color:#82b6ff;} .num{color:#ff9b8a;} .yaml{color:#82b6ff;}
+
+/* CALLOUT */
+.call{border-radius:14px; padding:15px 18px; margin:14px 0; font-size:13.5px; line-height:1.65; border:1px solid; display:flex; gap:12px; align-items:flex-start;}
+.call .emoji{font-size:20px; line-height:1.3;}
+.call .ctext strong{display:block; font-weight:700; margin-bottom:3px;}
+.call-violet{border-color:#ddd8ff; background:var(--violet-soft);} .call-violet strong{color:var(--violet);}
+.call-amber{border-color:#ffe2b3; background:var(--amber-soft);} .call-amber strong{color:#b46a00;}
+.call-teal{border-color:#bdf0e5; background:var(--teal-soft);} .call-teal strong{color:#0d8a73;}
+.call-coral{border-color:#ffd5c7; background:var(--coral-soft);} .call-coral strong{color:#d4522e;}
+
+/* ARCH */
+.arch{display:flex; flex-direction:column; align-items:center;}
+.an{width:100%; max-width:500px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; transition:.25s; box-shadow:0 2px 14px rgba(20,22,40,.04);}
+.an:hover{transform:translateY(-3px); box-shadow:0 12px 30px rgba(109,94,252,.1);}
+.an .t{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-bottom:7px;}
+.an h3{font-size:17px; font-weight:700; margin-bottom:3px;}
+.an p{font-size:13px; color:var(--ink2); line-height:1.5;}
+.tv{background:var(--violet-soft); color:var(--violet);} .tc{background:var(--coral-soft); color:var(--coral);}
+.tt{background:var(--teal-soft); color:var(--teal);} .ta{background:var(--amber-soft); color:#b46a00;} .tb{background:var(--blue-soft); color:var(--blue);}
+.arr{font-size:22px; padding:8px 0; color:var(--violet); opacity:.55;}
+.ar{display:flex; align-items:center; justify-content:center; gap:14px; width:100%;}
+.sn{background:var(--card); border:1.5px dashed var(--line2); border-radius:14px; padding:12px 16px; min-width:155px;}
+.sn .st{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink3); margin-bottom:3px;}
+.sn h4{font-size:13.5px; font-weight:700;}
+.sn p{font-size:11px; color:var(--ink3); font-family:'JetBrains Mono',monospace;}
+.dh{color:var(--ink3); font-family:'JetBrains Mono',monospace; font-size:15px;}
+
+/* STEPS */
+.steps{display:flex; flex-direction:column; gap:14px;}
+.step{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:.2s; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.step:hover{border-color:var(--line2);}
+.step-h{display:flex; align-items:center; gap:15px; padding:17px 20px; cursor:pointer; user-select:none;}
+.step-n{width:40px; height:40px; flex-shrink:0; border-radius:12px; background:var(--violet-soft); color:var(--violet); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px;}
+.step-m{flex:1;}
+.step-m h3{font-size:16px; font-weight:700; margin-bottom:2px;}
+.step-m p{font-size:12.5px; color:var(--ink3);}
+.chev{color:var(--ink3); transition:transform .3s; font-size:14px;}
+.step.open .chev{transform:rotate(180deg);}
+.step.open .step-n{background:var(--violet); color:#fff;}
+.step-b{max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.4,0,.2,1);}
+.step.open .step-b{max-height:6000px;}
+.step-in{padding:2px 20px 22px; border-top:1px solid var(--line); padding-top:17px;}
+.desc{font-size:14px; color:var(--ink2); line-height:1.7; margin-bottom:12px;}
+.desc code, .inline-code{font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:1px 6px;}
+
+/* FLOW */
+.flow{display:flex; flex-direction:column; position:relative; padding-left:38px;}
+.flow::before{content:''; position:absolute; left:14px; top:18px; bottom:18px; width:2.5px; border-radius:3px; background:linear-gradient(var(--loc-file),var(--loc-chat),var(--loc-vscode),var(--loc-browser));}
+.fi{position:relative; padding:0 0 22px 22px;}
+.fd{position:absolute; left:-31px; top:0; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; border:3px solid var(--bg); color:#fff;}
+.fc{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:17px 19px; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.fc h3{font-size:15.5px; font-weight:700; margin-bottom:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.fc p{font-size:13.5px; color:var(--ink2); line-height:1.65; margin-bottom:8px;}
+.mini-pill{font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.5px; padding:3px 8px; border-radius:6px; text-transform:uppercase;}
+
+/* TRANSFORM */
+.xform{margin:14px 0;}
+.xstep{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 17px; position:relative; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.xstep + .xstep{margin-top:30px;}
+.xstep::after{content:'↓'; position:absolute; bottom:-26px; left:50%; transform:translateX(-50%); color:var(--violet); font-size:18px; font-weight:700;}
+.xstep:last-child::after{display:none;}
+.xstep .xl{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--violet); margin-bottom:9px;}
+.xstep pre{background:#191b26; color:#e9eaf2; padding:13px 15px; border-radius:10px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.6; margin:0;}
+.xstep .doc-text{font-size:13.5px; color:var(--ink2); font-style:italic; line-height:1.6; background:var(--bg); border-radius:10px; padding:13px 15px;}
+
+/* CAMPS */
+.camp{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; margin-bottom:16px; box-shadow:0 2px 12px rgba(20,22,40,.03); transition:.2s;}
+.camp:hover{transform:translateY(-2px);}
+.camp.use{border-color:var(--violet); box-shadow:0 0 0 3px var(--violet-soft);}
+.camp-h{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; flex-wrap:wrap;}
+.camp-h h3{font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:700;}
+.camp-tag{font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.5px; padding:5px 11px; border-radius:8px; text-transform:uppercase;}
+.tag-use{background:var(--violet); color:#fff;}
+.tag-up{background:var(--amber-soft); color:#b46a00;}
+.tag-future{background:var(--blue-soft); color:var(--blue);}
+.camp .why{font-size:13.5px; color:var(--ink2); line-height:1.65; margin-bottom:12px;}
+.camp .tools-line{display:flex; flex-wrap:wrap; gap:7px;}
+.tchip{font-family:'JetBrains Mono',monospace; font-size:11px; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:5px 11px; color:var(--ink2);}
+.camp .pros-cons{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;}
+.pc{font-size:12.5px; line-height:1.6;}
+.pc .pc-h{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.5px; text-transform:uppercase; margin-bottom:5px;}
+.pc.good .pc-h{color:#0d8a73;} .pc.bad .pc-h{color:#b46a00;}
+.pc ul{padding-left:16px; color:var(--ink2);}
+
+/* AGENT REFERENCE GRID (upgraded visual) */
+.aref{display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:14px;}
+.acard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; transition:.25s; position:relative; overflow:hidden; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.acard::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px;}
+.acard.c1::before{background:var(--violet);} .acard.c2::before{background:var(--amber);} .acard.c3::before{background:var(--blue);} .acard.cr::before{background:var(--teal);}
+.acard:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(109,94,252,.1);}
+.acard .ah{display:flex; align-items:center; gap:10px; margin-bottom:9px;}
+.acard .aico{font-size:22px;}
+.acard .anm{font-size:14.5px; font-weight:700; line-height:1.1;}
+.acard .arole{font-size:12px; color:var(--ink2); line-height:1.5; margin-bottom:11px; min-height:36px;}
+.acard .afoot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.camp-mini{font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.3px; padding:3px 7px; border-radius:5px;}
+.cm1{background:var(--violet-soft); color:var(--violet);} .cm2{background:var(--amber-soft); color:#b46a00;} .cm3{background:var(--blue-soft); color:var(--blue);} .cmr{background:var(--teal-soft); color:#0d8a73;}
+.status{font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:5px; display:inline-flex; align-items:center; gap:4px;}
+.st-core{background:var(--teal-soft); color:#0d8a73;} .st-up{background:var(--amber-soft); color:#b46a00;} .st-eval{background:var(--bg); color:var(--ink3); border:1px solid var(--line2);}
+
+/* TOOLS */
+.tools{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px;}
+.tool{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; transition:.25s; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.tool:hover{transform:translateY(-4px); box-shadow:0 14px 32px rgba(109,94,252,.1);}
+.tool-h{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+.tool-h .ti{font-size:26px;}
+.tool-h .nm{font-size:15.5px; font-weight:700;}
+.tool-h .cat{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink3);}
+.tool p{font-size:12.5px; color:var(--ink2); line-height:1.6; margin-bottom:11px;}
+.tool .inst{background:#191b26; color:#5ee0c4; border-radius:9px; padding:8px 11px; font-family:'JetBrains Mono',monospace; font-size:11px; margin-bottom:10px; overflow-x:auto;}
+.tool a{font-size:12.5px; color:var(--violet); text-decoration:none; font-weight:700; display:inline-flex; gap:4px; transition:gap .15s;}
+.tool a:hover{gap:8px;}
+.badge{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9px; padding:3px 8px; border-radius:6px; letter-spacing:.5px; margin-left:7px; font-weight:700;}
+.b-core{background:var(--teal-soft); color:#0d8a73;} .b-opt{background:var(--amber-soft); color:#b46a00;} .b-up{background:var(--blue-soft); color:var(--blue);}
+
+/* LINKS */
+.links{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:11px; margin:12px 0;}
+.link{display:block; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:13px 15px; text-decoration:none; color:var(--ink); transition:.2s; box-shadow:0 2px 10px rgba(20,22,40,.02);}
+.link:hover{border-color:var(--violet); transform:translateY(-2px);}
+.link .i{font-size:18px; margin-bottom:5px;}
+.link .nm{font-size:13px; font-weight:700;}
+.link .u{font-size:10px; color:var(--violet); font-family:'JetBrains Mono',monospace; word-break:break-all;}
+
+/* CHEAT */
+.cheat{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px;}
+.cheat-c{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 2px 12px rgba(20,22,40,.03);}
+.cheat-c h3{font-size:14px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+.cheat-c h3 .dot{width:9px; height:9px; border-radius:50%;}
+.cheat-c pre{background:#191b26; color:#e9eaf2; border-radius:11px; padding:13px 15px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.7; margin:0;}
+.cheat-c.chat pre{background:#fff8f4; color:#3a2a1f;}
+.cheat-c.chat .nlp{color:#c2410c;}
+
+/* ROADMAP */
+.rm{display:flex; flex-direction:column; position:relative; padding-left:38px;}
+.rm::before{content:''; position:absolute; left:14px; top:14px; bottom:14px; width:2.5px; border-radius:3px; background:linear-gradient(var(--amber),var(--coral),var(--violet),var(--teal),var(--blue));}
+.rmi{position:relative; padding:0 0 24px 20px;}
+.rmd{position:absolute; left:-31px; top:0; width:30px; height:30px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700; border:3px solid var(--bg);}
+.rmc{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 2px 12px rgba(20,22,40,.03); transition:.2s;}
+.rmc:hover{transform:translateX(3px);}
+.rmc .wk{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; margin-bottom:5px;}
+.rmc h3{font-size:15.5px; font-weight:700; margin-bottom:8px;}
+.rmc ul{padding-left:16px;}
+.rmc li{font-size:12.5px; color:var(--ink2); line-height:1.85;}
+.rmc .outcome{margin-top:9px; font-size:12px; font-weight:700; padding:6px 11px; border-radius:8px; display:inline-block;}
+
+@media(max-width:680px){
+  .ar{flex-direction:column;} .sn{max-width:100%;}
+  .camp .pros-cons{grid-template-columns:1fr;}
+  .hero{padding:44px 22px 34px;}
+  .topbar{flex-direction:column;}
+}
+
+/* PRINT / PDF — show everything */
+@media print{
+  #prog, .nav, .scroll-hint, .sim-bar, .sim-log, .tok-tag, .heal-event, .bug-field, .radar, .scanline, .spark{display:none !important;}
+  body{background:#fff;}
+  .hero{color:#15161d; background:#fff; border-bottom:2px solid var(--line);}
+  .brand-mega{color:#15161d; text-shadow:none;}
+  .brand-mega .amber{-webkit-text-fill-color:#f59000;}
+  .brand-core{color:#b46a00; text-shadow:none;}
+  .hero-headline{color:#15161d;}
+  .hero-headline .grad{-webkit-text-fill-color:#f59000;}
+  .lede{color:#565a6e;}
+  .stat{border-color:var(--line);} .stat .lab{color:#565a6e;}
+  .sec{display:block !important; page-break-before:always;}
+  .sec:first-of-type{page-break-before:avoid;}
+  .step-b{max-height:none !important;}
+  .step, .layer{break-inside:avoid;}
+  .cb pre, .xstep pre, .cheat-c pre, .tool .inst{white-space:pre-wrap; word-break:break-word;}
+  .acard, .tool, .camp, .fc, .an{break-inside:avoid;}
+  a{color:var(--ink) !important;}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="hero" id="hero">
+  <div class="bug-field" id="bugField"></div>
+  <div class="radar" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-center">
+      <svg class="logo logo-xl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffd066"/><stop offset="1" stop-color="#f59000"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L54 16 L54 42 L32 60 L10 42 L10 16 Z" fill="url(#ag)"/>
+        <path d="M32 4 L54 16 L54 42 L32 60 L10 42 L10 16 Z" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="1.5"/>
+        <path d="M22 32 l7 8 L44 24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="48" cy="14" r="3.5" fill="#fff"/>
+        <circle cx="48" cy="14" r="6.5" fill="#fff" fill-opacity="0.3"/>
+      </svg>
+
+      <h1 class="brand-mega">QA<span class="amber">mber</span> AI</h1>
+      <div class="brand-core"><span class="core-line"></span>CORE&nbsp;INTELLIGENCE<span class="core-line"></span></div>
+
+      <p class="hero-headline">The AI Testing Engine · <span class="grad">End-to-End Automated</span></p>
+      <p class="lede">Specification documents become test cases, test cases become validated Playwright code, and every pull request becomes an automated, self-healing run.</p>
+
+      <div class="stats">
+        <div class="stat s1"><div class="num">8</div><div class="lab">Sections</div></div>
+        <div class="stat s2"><div class="num">20</div><div class="lab">AI Agents</div></div>
+        <div class="stat s3"><div class="num">1</div><div class="lab">CI Pipeline</div></div>
+        <div class="stat s4"><div class="num">∞</div><div class="lab">Runs / Week</div></div>
+      </div>
+      <div class="scroll-hint">EXPLORE THE BLUEPRINT<span class="arr">↓</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-box">
+    <h4>🧭 Where does each command go? — your colour key</h4>
+    <div class="legend-row">
+      <div class="loc-key"><span class="loc-pill lp-term">🖥 Terminal</span> CMD / PowerShell / Mac Terminal</div>
+      <div class="loc-key"><span class="loc-pill lp-vscode">📘 VS Code Terminal</span> the terminal inside VS Code</div>
+      <div class="loc-key"><span class="loc-pill lp-chat">💬 Claude / Copilot Chat</span> the AI chat box — plain English</div>
+      <div class="loc-key"><span class="loc-pill lp-file">📄 Create / Edit File</span> a file in the editor</div>
+      <div class="loc-key"><span class="loc-pill lp-browser">🌐 Browser / GitHub</span> a web page</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <button class="nav-b active" onclick="show('arch',this)">🏗 Architecture</button>
+    <button class="nav-b" onclick="show('agents',this)">🤖 AI Agents</button>
+    <button class="nav-b" onclick="show('setup',this)">⚙️ Setup</button>
+    <button class="nav-b" onclick="show('operate',this)">▶️ Demo Program</button>
+    <button class="nav-b" onclick="show('cicd',this)">🚀 CI/CD</button>
+    <button class="nav-b" onclick="show('roadmap',this)">🗺 Roadmap</button>
+    <button class="nav-b" onclick="show('tools',this)">🧰 Tools &amp; Links</button>
+    <button class="nav-b" onclick="show('cheat',this)">⚡ Cheat Sheet</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ARCHITECTURE -->
+  <div class="sec active" id="arch">
+    <div class="sh">
+      <div class="n">01 / ARCHITECTURE</div>
+      <h2>Watch the pipeline run</h2>
+      <p>Press play to simulate a requirement travelling through every layer. Each layer lights up chip-by-chip to show what's happening inside, the artifact label follows the token (requirement → plan → code → results → report), and the live console narrates the run — including a self-heal at the Healer layer.</p>
+    </div>
+
+    <div class="sim-bar">
+      <button class="sim-play" id="simBtn" onclick="runSim()">▶ Run simulation</button>
+      <div class="sim-status" id="simStatus">Ready — press <b>Run simulation</b> to send a document through the engine.</div>
+      <div class="sim-dots" id="simDots"></div>
+    </div>
+    <div class="sim-log" id="simLog"><span class="ln">❯ qamber engine idle — waiting for input…</span></div>
+
+    <div class="pipe" id="pipe">
+      <div class="pipe-line"><div class="pipe-fill" id="pipeFill"></div></div>
+      <div class="sim-token" id="simToken">📄</div>
+      <div class="tok-tag" id="tokTag">requirement.md</div>
+
+      <div class="layer" data-c="amber" id="L0">
+        <div class="layer-icon">📄</div>
+        <div class="layer-body">
+          <h3>Requirements &amp; Docs <span class="mini-pill" style="background:var(--amber-soft);color:#b46a00">input</span></h3>
+          <div class="sub">The raw material — what the product should do.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">📋</span> PRDs</span>
+            <span class="chip"><span class="ci">👤</span> User stories</span>
+            <span class="chip"><span class="ci">🔗</span> API specs</span>
+            <span class="chip"><span class="ci">🐞</span> Bug history</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="violet" id="L1">
+        <div class="layer-icon">🧠</div>
+        <div class="layer-body">
+          <h3>RAG Pipeline <span class="mini-pill" style="background:var(--violet-soft);color:var(--violet)">retrieve</span></h3>
+          <div class="sub">Makes the documents searchable by meaning.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">✂️</span> Chunk</span>
+            <span class="chip"><span class="ci">🔢</span> Embed</span>
+            <span class="chip"><span class="ci">🗃️</span> Store · Chroma</span>
+            <span class="chip"><span class="ci">🎯</span> Retrieve context</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="violet" id="L2">
+        <div class="layer-icon">🎭</div>
+        <div class="layer-body">
+          <h3>Planner Agent <span class="mini-pill" style="background:var(--violet-soft);color:var(--violet)">agent 1</span></h3>
+          <div class="sub">Turns requirements into a readable test plan.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">🔍</span> Explore app</span>
+            <span class="chip"><span class="ci">📖</span> Read specs</span>
+            <span class="chip"><span class="ci">📝</span> Write Gherkin</span>
+            <span class="chip"><span class="ci">👤</span> Human review</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="violet" id="L3">
+        <div class="layer-icon">⚙️</div>
+        <div class="layer-body">
+          <h3>Generator Agent <span class="mini-pill" style="background:var(--violet-soft);color:var(--violet)">agent 2</span></h3>
+          <div class="sub">Converts the plan into real Playwright code.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">🔧</span> Plan → code</span>
+            <span class="chip"><span class="ci">✅</span> Validate selectors</span>
+            <span class="chip"><span class="ci">📄</span> Write .spec.ts</span>
+            <span class="chip"><span class="ci">🔌</span> via MCP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="coral" id="L4">
+        <div class="layer-icon">🔧</div>
+        <div class="layer-body">
+          <h3>Healer Agent <span class="mini-pill" style="background:var(--coral-soft);color:#d4522e">agent 3</span></h3>
+          <div class="sub">Runs the suite and keeps it green.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">▶️</span> Run tests</span>
+            <span class="chip"><span class="ci">🩹</span> Fix selector drift</span>
+            <span class="chip"><span class="ci">🔁</span> Re-run</span>
+            <span class="chip"><span class="ci">🚩</span> Flag real bugs</span>
+          </div>
+          <div class="heal-event" id="healEvent"><span class="he-bug" id="healBug">🐛</span><span class="he-aim"></span><span id="healMsg">selector drift detected — locating new element…</span></div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="blue" id="L5">
+        <div class="layer-icon">🚀</div>
+        <div class="layer-body">
+          <h3>CI/CD Pipeline <span class="mini-pill" style="background:var(--blue-soft);color:var(--blue)">github actions</span></h3>
+          <div class="sub">Runs the reviewed suite automatically.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">⤴️</span> On push / PR</span>
+            <span class="chip"><span class="ci">📦</span> Install</span>
+            <span class="chip"><span class="ci">🧪</span> Run suite</span>
+            <span class="chip"><span class="ci">🛡️</span> Required checks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-c="teal" id="L6">
+        <div class="layer-icon">📊</div>
+        <div class="layer-body">
+          <h3>Allure Report <span class="mini-pill" style="background:var(--teal-soft);color:#0d8a73">output</span></h3>
+          <div class="sub">The deliverable, published to GitHub Pages.</div>
+          <div class="inside">
+            <span class="chip"><span class="ci">🟢</span> Pass / fail</span>
+            <span class="chip"><span class="ci">📸</span> Screenshots</span>
+            <span class="chip"><span class="ci">🎬</span> Video</span>
+            <span class="chip"><span class="ci">📈</span> Trends</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="call call-amber"><span class="emoji">💡</span><div class="ctext"><strong>How to read the simulation</strong>The token is a single requirement. As it descends, RAG gives it context, the Planner and Generator turn it into code, the Healer runs and repairs it, and CI/CD publishes the result — exactly the journey QAmber AI automates.</div></div>
+  </div>
+
+  <!-- AI AGENTS -->
+  <div class="sec" id="agents">
+    <div class="sh">
+      <div class="n">02 / AI AGENTS</div>
+      <h2>The agents in play — and the upgrade paths</h2>
+      <p>AI testing divides into three camps. QAmber AI sits in the first by design: it keeps your code owned, auditable, and free of vendor lock-in. The other two are deliberate upgrades for specific situations.</p>
+    </div>
+
+    <div class="camp use">
+      <div class="camp-h"><h3>① AI-Assisted · Script Generation</h3><span class="camp-tag tag-use">✓ In use</span></div>
+      <p class="why">AI authors and maintains the scripts, but the output is <b>standard Playwright code you own</b> — version-controlled and fully auditable. The right foundation for an enterprise that prizes stability.</p>
+      <div class="pros-cons">
+        <div class="pc good"><div class="pc-h">Strengths</div><ul><li>You own the code (Git)</li><li>Fully auditable</li><li>No vendor lock-in</li><li>Lowest running cost</li></ul></div>
+        <div class="pc bad"><div class="pc-h">Trade-offs</div><ul><li>Selector-based underneath</li><li>Heals selectors, not always logic</li><li>Needs review gates</li></ul></div>
+      </div>
+      <div class="tools-line"><span class="tchip">🎭 Playwright Agents</span><span class="tchip">🤖 Claude Code</span><span class="tchip">🐙 GitHub Copilot</span><span class="tchip">🔌 Playwright MCP</span></div>
+    </div>
+
+    <div class="camp">
+      <div class="camp-h"><h3>② Hybrid · Controllable AI</h3><span class="camp-tag tag-up">↑ Upgrade for fragile pages</span></div>
+      <p class="why">Choose, step by step, which actions are deterministic code and which are AI-driven. Best as a <b>surgical add-on</b>: keep plain Playwright for most of the suite, reserve AI-driven steps for shadow-DOM or constantly-changing pages.</p>
+      <div class="pros-cons">
+        <div class="pc good"><div class="pc-h">Strengths</div><ul><li>Resilience where needed</li><li>Still produces code</li><li>Precise AI/code control</li></ul></div>
+        <div class="pc bad"><div class="pc-h">Trade-offs</div><ul><li>One more concept to learn</li><li>AI steps cost runtime tokens</li></ul></div>
+      </div>
+      <div class="tools-line"><span class="tchip">🥷 Stagehand</span><span class="tchip">🌐 Browser Use</span><span class="tchip">🐙 Octomind</span><span class="tchip">🧾 Checksum</span><span class="tchip">🎞️ Meticulous</span><span class="tchip">👁️ Applitools</span></div>
+    </div>
+
+    <div class="camp">
+      <div class="camp-h"><h3>③ Fully Autonomous · Intent-Based</h3><span class="camp-tag tag-future">○ Evaluate later</span></div>
+      <p class="why">Tests by <b>goal, not script</b> — no selectors; the AI explores and adapts as the product evolves. Powerful for fast-moving product teams, but most platforms <b>cannot export tests as code</b>, which conflicts with an enterprise-stability priority.</p>
+      <div class="pros-cons">
+        <div class="pc good"><div class="pc-h">Strengths</div><ul><li>Lowest maintenance</li><li>Heals logic, not just selectors</li><li>Fastest authoring</li></ul></div>
+        <div class="pc bad"><div class="pc-h">Trade-offs</div><ul><li>Vendor lock-in</li><li>Less deterministic</li><li>Requires trust in AI judgment</li></ul></div>
+      </div>
+      <div class="tools-line"><span class="tchip">🐺 QA Wolf</span><span class="tchip">⚡ Momentic</span><span class="tchip">🤵 KaneAI</span><span class="tchip">🌀 Mabl</span><span class="tchip">🧮 Functionize</span><span class="tchip">🟢 testRigor</span><span class="tchip">🎩 Virtuoso</span></div>
+    </div>
+
+    <div class="sh" style="margin-top:36px; margin-bottom:18px;"><h2 style="font-size:24px;">Full agent reference — 20 agents</h2><p>Colour-coded by camp: violet = Assisted (core), amber = Hybrid (upgrades), blue = Autonomous (evaluate), teal = RAG. The “✓ Core” cards are what QAmber AI installs today.</p></div>
+    <div class="aref">
+      <div class="acard c1"><div class="ah"><div class="aico">🎭</div><div class="anm">Playwright Agents</div></div><div class="arole">Native plan, generate &amp; heal — the engine of QAmber AI.</div><div class="afoot"><span class="camp-mini cm1">① Assisted</span><span class="status st-core">✓ Core</span></div></div>
+      <div class="acard c1"><div class="ah"><div class="aico">🤖</div><div class="anm">Claude Code</div></div><div class="arole">The LLM that drives the agents from inside VS Code.</div><div class="afoot"><span class="camp-mini cm1">① Assisted</span><span class="status st-core">✓ Driver</span></div></div>
+      <div class="acard c1"><div class="ah"><div class="aico">🐙</div><div class="anm">GitHub Copilot</div></div><div class="arole">Alternative AI driver inside VS Code via <span class="inline-code">--loop=vscode</span>.</div><div class="afoot"><span class="camp-mini cm1">① Assisted</span><span class="status st-core">✓ Optional</span></div></div>
+      <div class="acard c1"><div class="ah"><div class="aico">🔌</div><div class="anm">Playwright MCP</div></div><div class="arole">Secure AI↔browser bridge, auto-wired into <span class="inline-code">.mcp.json</span>.</div><div class="afoot"><span class="camp-mini cm1">① Assisted</span><span class="status st-core">✓ Auto</span></div></div>
+      <div class="acard cr"><div class="ah"><div class="aico">🦜</div><div class="anm">LangChain + Chroma</div></div><div class="arole">RAG layer: indexes specs and feeds them to the Planner.</div><div class="afoot"><span class="camp-mini cmr">RAG</span><span class="status st-core">✓ Core</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🥷</div><div class="anm">Stagehand</div></div><div class="arole">Mix AI + deterministic steps for fragile pages.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🌐</div><div class="anm">Browser Use</div></div><div class="arole">Lets any LLM drive a browser as an autonomous agent.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🧬</div><div class="anm">TestSprite</div></div><div class="arole">MCP-driven plan / generate / execute / debug loop.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🐺</div><div class="anm">QA Wolf</div></div><div class="arole">Managed autonomous end-to-end testing service.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">⚡</div><div class="anm">Momentic</div></div><div class="arole">Intent-based testing with a low-code editor.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🟢</div><div class="anm">testRigor</div></div><div class="arole">Plain-English autonomous test platform.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🧰</div><div class="anm">Katalon</div></div><div class="arole">All-in-one web / mobile / API with AI throughout.</div><div class="afoot"><span class="camp-mini cm3">③ All-in-one</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🐙</div><div class="anm">Octomind</div></div><div class="arole">AI agent that auto-generates &amp; maintains Playwright tests — you keep the code.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🧾</div><div class="anm">Checksum</div></div><div class="arole">Generates Playwright tests from real user sessions in production.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">🎞️</div><div class="anm">Meticulous</div></div><div class="arole">Records sessions &amp; replays them as visual regression tests — near-zero authoring.</div><div class="afoot"><span class="camp-mini cm2">② Hybrid</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c2"><div class="ah"><div class="aico">👁️</div><div class="anm">Applitools Eyes</div></div><div class="arole">Visual AI: catches layout &amp; rendering bugs assertions miss.</div><div class="afoot"><span class="camp-mini cm2">② Visual add-on</span><span class="status st-up">↑ Upgrade</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🤵</div><div class="anm">KaneAI · LambdaTest</div></div><div class="arole">GenAI test agent: author, debug &amp; evolve tests in natural language.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🌀</div><div class="anm">Mabl</div></div><div class="arole">Low-code AI testing with auto-healing flows &amp; insights.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🧮</div><div class="anm">Functionize</div></div><div class="arole">ML-driven enterprise testing cloud with self-healing.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+      <div class="acard c3"><div class="ah"><div class="aico">🎩</div><div class="anm">Virtuoso QA</div></div><div class="arole">NLP-scripted journeys with intent-based self-healing.</div><div class="afoot"><span class="camp-mini cm3">③ Autonomous</span><span class="status st-eval">○ Evaluate</span></div></div>
+    </div>
+    <div class="call call-violet"><span class="emoji">🧭</span><div class="ctext"><strong>How to navigate the camps</strong>Start with the Core (teal) tools. Add a Hybrid (amber) tool only when specific pages keep breaking the suite. Consider Autonomous (blue) only if the organisation prefers a managed platform over owning code.</div></div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="sec" id="setup">
+    <div class="sh"><div class="n">03 / SETUP</div><h2>Installation with exact locations</h2><p>Every command is tagged with where it belongs. Read the coloured header before typing. Expand each step to follow along.</p></div>
+    <div class="steps">
+      <div class="step" id="s1">
+        <div class="step-h" onclick="tg('s1')"><div class="step-n">01</div><div class="step-m"><h3>Install the base programs</h3><p>Once per machine</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <p class="desc">These are <b>downloads from websites</b>, not commands. Install each like a normal application.</p>
+          <div class="links">
+            <a class="link" href="https://nodejs.org/en/download" target="_blank"><div class="i">🟩</div><div class="nm">Node.js 20 LTS</div><div class="u">nodejs.org/en/download</div></a>
+            <a class="link" href="https://www.python.org/downloads" target="_blank"><div class="i">🐍</div><div class="nm">Python 3.11+</div><div class="u">python.org/downloads</div></a>
+            <a class="link" href="https://code.visualstudio.com" target="_blank"><div class="i">🔵</div><div class="nm">VS Code 1.105+</div><div class="u">code.visualstudio.com</div></a>
+            <a class="link" href="https://www.anthropic.com/claude-code" target="_blank"><div class="i">🤖</div><div class="nm">Claude Code</div><div class="u">anthropic.com/claude-code</div></a>
+          </div>
+          <div class="cb"><div class="cb-head h-term"><span class="where">🖥 Terminal</span><span class="what">verify the installs</span></div>
+<pre><span class="cmd">node</span> --version     <span class="c"># v20.x.x +</span>
+<span class="cmd">python</span> --version   <span class="c"># 3.11.x +</span>
+<span class="cmd">code</span> --version     <span class="c"># 1.105 +</span></pre></div>
+        </div></div>
+      </div>
+      <div class="step" id="s2">
+        <div class="step-h" onclick="tg('s2')"><div class="step-n">02</div><div class="step-m"><h3>Create the project in VS Code</h3><p>From here, work inside VS Code</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <p class="desc">Open VS Code, then open its built-in terminal: <b>Terminal → New Terminal</b> (or <span class="inline-code">Ctrl + `</span>).</p>
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">create &amp; enter the project</span></div>
+<pre><span class="cmd">mkdir</span> qamber-qa
+<span class="cmd">cd</span> qamber-qa
+<span class="cmd">npm init</span> -y</pre></div>
+          <div class="call call-amber"><span class="emoji">⚠️</span><div class="ctext"><strong>Avoid the classic mix-up</strong>From now on use the terminal <b>inside VS Code</b> so commands run in the project folder. Blue header = VS Code terminal.</div></div>
+        </div></div>
+      </div>
+      <div class="step" id="s3">
+        <div class="step-h" onclick="tg('s3')"><div class="step-n">03</div><div class="step-m"><h3>Install Playwright + turn on the agents</h3><p>Runner, browsers, and the 3 native agents</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">install Playwright</span></div>
+<pre><span class="cmd">npm install</span> --save-dev @playwright/test@latest
+<span class="cmd">npx playwright install</span> --with-deps</pre></div>
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">scaffold Planner, Generator, Healer + MCP</span></div>
+<pre><span class="cmd">npx playwright init-agents</span> --loop=claude</pre></div>
+          <div class="call call-teal"><span class="emoji">✅</span><div class="ctext"><strong>You should now see</strong><span class="inline-code">.claude/agents/</span> with planner / generator / healer, plus <span class="inline-code">.mcp.json</span>. Re-run after every Playwright upgrade.</div></div>
+        </div></div>
+      </div>
+      <div class="step" id="s4">
+        <div class="step-h" onclick="tg('s4')"><div class="step-n">04</div><div class="step-m"><h3>Install the RAG layer</h3><p>So agents can read your spec documents</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">free, local RAG libraries</span></div>
+<pre><span class="cmd">pip install</span> langchain langchain-community chromadb
+<span class="cmd">pip install</span> sentence-transformers pypdf docx2txt</pre></div>
+          <div class="cb"><div class="cb-head h-file"><span class="where">📄 Create File</span><span class="what">rag/index_specs.py</span></div>
+<pre><span class="kw">from</span> langchain_community.document_loaders <span class="kw">import</span> DirectoryLoader
+<span class="kw">from</span> langchain.text_splitter <span class="kw">import</span> RecursiveCharacterTextSplitter
+<span class="kw">from</span> langchain_community.embeddings <span class="kw">import</span> HuggingFaceEmbeddings
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> Chroma
+
+docs = <span class="fn">DirectoryLoader</span>(<span class="str">"./specs"</span>, glob=<span class="str">"**/*.*"</span>).<span class="fn">load</span>()
+chunks = <span class="fn">RecursiveCharacterTextSplitter</span>(chunk_size=<span class="num">900</span>, chunk_overlap=<span class="num">150</span>).<span class="fn">split_documents</span>(docs)
+emb = <span class="fn">HuggingFaceEmbeddings</span>(model_name=<span class="str">"all-MiniLM-L6-v2"</span>)
+Chroma.<span class="fn">from_documents</span>(chunks, emb, persist_directory=<span class="str">"./specdb"</span>).<span class="fn">persist</span>()
+<span class="fn">print</span>(<span class="str">"Specs indexed."</span>)</pre></div>
+        </div></div>
+      </div>
+      <div class="step" id="s5">
+        <div class="step-h" onclick="tg('s5')"><div class="step-n">05</div><div class="step-m"><h3>Install Allure reporting</h3><p>The visual results dashboard</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">install Allure</span></div>
+<pre><span class="cmd">npm install</span> --save-dev allure-playwright allure-commandline</pre></div>
+          <div class="cb"><div class="cb-head h-file"><span class="where">📄 Create / Edit File</span><span class="what">playwright.config.ts</span></div>
+<pre><span class="kw">import</span> { defineConfig } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+<span class="kw">export default</span> <span class="fn">defineConfig</span>({
+  testDir: <span class="str">'./tests'</span>,
+  retries: <span class="num">1</span>,
+  reporter: [[<span class="str">'allure-playwright'</span>], [<span class="str">'list'</span>]],
+  use: {
+    baseURL: process.env.BASE_URL,
+    screenshot: <span class="str">'only-on-failure'</span>,
+    video: <span class="str">'retain-on-failure'</span>,
+    trace: <span class="str">'on-first-retry'</span>,
+  },
+});</pre></div>
+          <div class="call call-violet"><span class="emoji">🎉</span><div class="ctext"><strong>Setup complete</strong>Head to the <b>Demo Program</b> to see QAmber AI test a real Amazon flow end-to-end.</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO PROGRAM (Amazon) -->
+  <div class="sec" id="operate">
+    <div class="sh">
+      <div class="n">04 / DEMO PROGRAM</div>
+      <h2>Live walkthrough — testing an Amazon flow</h2>
+      <p>A concrete demo on a real site: search for a product on Amazon, open it, add it to the cart, and confirm the cart updates. Each step shows exactly where it is typed.</p>
+    </div>
+
+    <div class="call call-amber"><span class="emoji">🛒</span><div class="ctext"><strong>About this demo target</strong>We use <span class="inline-code">amazon.com</span> as a familiar, public site to make the flow tangible for learning. In your own projects, point <span class="inline-code">BASE_URL</span> at your application's staging environment instead, and keep automated runs within each site's terms of use.</div></div>
+
+    <div class="flow">
+      <div class="fi"><div class="fd" style="background:var(--loc-file)">📄</div><div class="fc">
+        <h3>1. Add the requirement document <span class="mini-pill lp-file">📄 file</span></h3>
+        <p>Place the feature spec into <span class="inline-code">/specs</span> — for the demo, a short doc describing the Amazon search-and-add-to-cart journey.</p>
+      </div></div>
+
+      <div class="fi"><div class="fd" style="background:var(--loc-vscode)">🧠</div><div class="fc">
+        <h3>2. Index the specs <span class="mini-pill lp-vscode">📘 vs code terminal</span></h3>
+        <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">make documents searchable</span></div>
+<pre><span class="cmd">python</span> rag/index_specs.py</pre></div>
+      </div></div>
+
+      <div class="fi"><div class="fd" style="background:var(--loc-chat)">💬</div><div class="fc">
+        <h3>3. Ask QAmber AI for test cases <span class="mini-pill lp-chat">💬 claude chat</span></h3>
+        <div class="cb chat"><div class="cb-head h-chat"><span class="where">💬 Claude / Copilot Chat</span><span class="what">plain English</span></div>
+<pre><span class="nlp">Use the planner. Read the indexed specs and explore
+https://www.amazon.com. Write test cases for the
+"search and add to cart" journey: search for "wireless
+headphones", open the first organic result, add it to
+the cart, and verify the cart count increases. Output
+a Gherkin plan in test-plans/amazon-cart.md</span></pre></div>
+        <p style="margin-top:8px">The Planner produces a readable plan. A QA engineer reviews the English and adjusts anything missing.</p>
+      </div></div>
+
+      <div class="fi"><div class="fd" style="background:var(--loc-chat)">⚙️</div><div class="fc">
+        <h3>4. Ask for the automation script <span class="mini-pill lp-chat">💬 claude chat</span></h3>
+        <div class="cb chat"><div class="cb-head h-chat"><span class="where">💬 Claude / Copilot Chat</span><span class="what">plain English</span></div>
+<pre><span class="nlp">Use the generator on test-plans/amazon-cart.md.
+Create Playwright TypeScript tests in
+tests/amazon-cart.spec.ts with stable selectors
+(prefer getByRole and getByPlaceholder).</span></pre></div>
+        <p style="margin-top:8px">An engineer skims the generated code before it is trusted.</p>
+      </div></div>
+
+      <div class="fi"><div class="fd" style="background:var(--loc-chat)">▶️</div><div class="fc">
+        <h3>5. Ask to run &amp; heal <span class="mini-pill lp-chat">💬 claude chat</span></h3>
+        <div class="cb chat"><div class="cb-head h-chat"><span class="where">💬 Claude / Copilot Chat</span><span class="what">plain English</span></div>
+<pre><span class="nlp">Run the amazon-cart tests and report pass/fail. If a
+selector changed, use the healer to fix and re-run.
+Flag anything that looks like a real defect.</span></pre></div>
+        <p style="margin-top:8px">Or run it directly:</p>
+        <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">equivalent command</span></div>
+<pre><span class="cmd">BASE_URL</span>=https://www.amazon.com <span class="cmd">npx playwright test</span> amazon-cart</pre></div>
+      </div></div>
+
+      <div class="fi"><div class="fd" style="background:var(--loc-browser)">📊</div><div class="fc">
+        <h3>6. Open the report <span class="mini-pill lp-vscode">📘 vs code terminal</span></h3>
+        <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">build &amp; open Allure</span></div>
+<pre><span class="cmd">npx allure generate</span> allure-results --clean
+<span class="cmd">npx allure open</span></pre></div>
+        <div class="cb"><div class="cb-head h-browser"><span class="where">🌐 Browser</span><span class="what">opens automatically</span></div>
+<pre><span class="c">pass/fail donut · per-test steps · failure</span>
+<span class="c">screenshots &amp; video · trend graph across runs</span></pre></div>
+      </div></div>
+    </div>
+
+    <div class="sh" style="margin-top:40px; margin-bottom:18px;"><h2 style="font-size:24px;">From a sentence to running code</h2><p>What happens inside steps 3 and 4 — one Amazon requirement, transformed.</p></div>
+    <div class="xform">
+      <div class="xstep"><div class="xl">📄 Input · a line from the spec</div>
+        <div class="doc-text">"A shopper can search for a product, open the first result, and add it to the cart. After adding, the cart icon count must increase by one."</div></div>
+      <div class="xstep"><div class="xl">🎭 Planner · readable test case</div>
+<pre><span class="kw">Feature:</span> Amazon search &amp; add to cart
+  <span class="kw">Scenario:</span> Add first result to cart
+    <span class="fn">Given</span> the shopper is on the Amazon home page
+    <span class="fn">When</span> they search for "wireless headphones"
+    <span class="fn">And</span> open the first organic result
+    <span class="fn">And</span> click "Add to Cart"
+    <span class="fn">Then</span> the cart count increases by one</pre></div>
+      <div class="xstep"><div class="xl">⚙️ Generator · runnable Playwright</div>
+<pre><span class="fn">test</span>(<span class="str">'add first result to cart'</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="kw">await</span> page.<span class="fn">goto</span>(<span class="str">'https://www.amazon.com'</span>);
+  <span class="kw">await</span> page.<span class="fn">getByPlaceholder</span>(<span class="str">'Search Amazon'</span>).<span class="fn">fill</span>(<span class="str">'wireless headphones'</span>);
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">'Go'</span> }).<span class="fn">click</span>();
+  <span class="kw">await</span> page.<span class="fn">locator</span>(<span class="str">'[data-component-type="s-search-result"] h2 a'</span>).<span class="fn">first</span>().<span class="fn">click</span>();
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">'Add to Cart'</span> }).<span class="fn">click</span>();
+  <span class="kw">await</span> <span class="fn">expect</span>(page.<span class="fn">locator</span>(<span class="str">'#nav-cart-count'</span>)).<span class="fn">not</span>.<span class="fn">toHaveText</span>(<span class="str">'0'</span>);
+});</pre></div>
+      <div class="xstep"><div class="xl">📊 Healer + Allure · result</div>
+<pre><span class="cmd">✓</span> add first result to cart  <span class="c">(3.1s)</span>
+<span class="c">→ screenshot + video saved to Allure</span>
+<span class="c">→ if Amazon renames "Add to Cart", the Healer</span>
+<span class="c">  re-inspects the page and updates the selector</span></pre></div>
+    </div>
+  </div>
+
+  <!-- CI/CD -->
+  <div class="sec" id="cicd">
+    <div class="sh"><div class="n">05 / CI/CD</div><h2>GitHub Actions, fully integrated</h2><p>Once tests are reviewed and merged, the suite runs itself on every change — on pushes, pull requests, and a daily schedule — then publishes the Allure report and alerts Slack on failure.</p></div>
+    <div class="steps">
+      <div class="step open" id="c1">
+        <div class="step-h" onclick="tg('c1')"><div class="step-n">01</div><div class="step-m"><h3>Push the project to GitHub</h3><p>Version control first</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">initialise &amp; push</span></div>
+<pre><span class="cmd">git init</span>
+<span class="cmd">git add</span> .
+<span class="cmd">git commit</span> -m <span class="str">"chore: QAmber AI project setup"</span>
+<span class="cmd">git branch</span> -M main
+<span class="cmd">git remote add origin</span> https://github.com/your-org/qamber-qa.git
+<span class="cmd">git push</span> -u origin main</pre></div>
+          <div class="call call-amber"><span class="emoji">📁</span><div class="ctext"><strong>Add a .gitignore first</strong>Create <span class="inline-code">.gitignore</span> with <span class="inline-code">node_modules</span>, <span class="inline-code">allure-results</span>, <span class="inline-code">specdb</span>, and <span class="inline-code">.env</span> so artefacts and secrets never get committed.</div></div>
+        </div></div>
+      </div>
+      <div class="step" id="c2">
+        <div class="step-h" onclick="tg('c2')"><div class="step-n">02</div><div class="step-m"><h3>Create the workflow file</h3><p>The heart of the pipeline</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <p class="desc">Create <span class="inline-code">.github/workflows/</span> in your project, then add the file below. GitHub detects and runs it automatically.</p>
+          <div class="cb"><div class="cb-head h-file"><span class="where">📄 Create File</span><span class="what">.github/workflows/qa.yml</span></div>
+<pre><span class="yaml">name:</span> <span class="str">🤖 QAmber AI Pipeline</span>
+
+<span class="yaml">on:</span>
+  <span class="yaml">push:</span>          <span class="yaml">{ branches: [main, develop] }</span>
+  <span class="yaml">pull_request:</span>  <span class="yaml">{ branches: [main] }</span>
+  <span class="yaml">schedule:</span>      <span class="c"># weekday 09:00 UTC</span>
+    <span class="yaml">- cron:</span> <span class="str">'0 9 * * 1-5'</span>
+  <span class="yaml">workflow_dispatch:</span>   <span class="c"># manual trigger</span>
+
+<span class="yaml">jobs:</span>
+  <span class="yaml">test:</span>
+    <span class="yaml">runs-on:</span> ubuntu-latest
+    <span class="yaml">timeout-minutes:</span> <span class="num">30</span>
+    <span class="yaml">steps:</span>
+      <span class="yaml">- uses:</span> actions/checkout@v4
+      <span class="yaml">- uses:</span> actions/setup-node@v4
+        <span class="yaml">with:</span> <span class="yaml">{ node-version: '20', cache: 'npm' }</span>
+      <span class="yaml">- run:</span> npm ci
+      <span class="yaml">- run:</span> npx playwright install --with-deps
+      <span class="yaml">- run:</span> npx playwright test
+        <span class="yaml">env:</span> <span class="yaml">{ BASE_URL: ${{ secrets.BASE_URL }} }</span>
+      <span class="yaml">- name:</span> Build Allure report
+        <span class="yaml">if:</span> always()
+        <span class="yaml">run:</span> npx allure generate allure-results --clean -o allure-report
+      <span class="yaml">- name:</span> Upload report artifact
+        <span class="yaml">if:</span> always()
+        <span class="yaml">uses:</span> actions/upload-artifact@v4
+        <span class="yaml">with:</span> <span class="yaml">{ name: allure-report, path: allure-report, retention-days: 30 }</span></pre></div>
+        </div></div>
+      </div>
+      <div class="step" id="c3">
+        <div class="step-h" onclick="tg('c3')"><div class="step-n">03</div><div class="step-m"><h3>Add the secrets</h3><p>App URL, Slack webhook — kept safe</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-browser"><span class="where">🌐 GitHub</span><span class="what">where to click</span></div>
+<pre><span class="c">Repo → Settings → Secrets and variables</span>
+<span class="c">  → Actions → New repository secret</span>
+
+  BASE_URL        <span class="c"># e.g. https://staging.yourapp.com</span>
+  SLACK_WEBHOOK   <span class="c"># optional, for failure alerts</span></pre></div>
+          <div class="call call-violet"><span class="emoji">🔒</span><div class="ctext"><strong>Why secrets matter</strong>The workflow reads <span class="inline-code">${{ secrets.BASE_URL }}</span> at run time, so URLs and tokens stay encrypted and out of your codebase.</div></div>
+        </div></div>
+      </div>
+      <div class="step" id="c4">
+        <div class="step-h" onclick="tg('c4')"><div class="step-n">04</div><div class="step-m"><h3>Publish the report + Slack alerts</h3><p>Add these steps to the workflow</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-file"><span class="where">📄 Edit File</span><span class="what">add to .github/workflows/qa.yml</span></div>
+<pre>      <span class="yaml">- name:</span> Publish report to GitHub Pages
+        <span class="yaml">if:</span> always()
+        <span class="yaml">uses:</span> peaceiris/actions-gh-pages@v4
+        <span class="yaml">with:</span>
+          <span class="yaml">github_token:</span> ${{ secrets.GITHUB_TOKEN }}
+          <span class="yaml">publish_dir:</span> ./allure-report
+
+      <span class="yaml">- name:</span> Notify Slack on failure
+        <span class="yaml">if:</span> failure()
+        <span class="yaml">uses:</span> slackapi/slack-github-action@v1
+        <span class="yaml">with:</span>
+          <span class="yaml">payload:</span> <span class="str">'{"text":"❌ QAmber QA failed on ${{ github.ref }}"}'</span>
+        <span class="yaml">env:</span>
+          <span class="yaml">SLACK_WEBHOOK_URL:</span> ${{ secrets.SLACK_WEBHOOK }}</pre></div>
+          <div class="cb"><div class="cb-head h-vscode"><span class="where">📘 VS Code Terminal</span><span class="what">commit &amp; push to activate</span></div>
+<pre><span class="cmd">git add</span> .github/workflows/qa.yml
+<span class="cmd">git commit</span> -m <span class="str">"ci: add QAmber AI pipeline"</span>
+<span class="cmd">git push</span></pre></div>
+        </div></div>
+      </div>
+      <div class="step" id="c5">
+        <div class="step-h" onclick="tg('c5')"><div class="step-n">05</div><div class="step-m"><h3>Protect main with required checks</h3><p>The governance gate</p></div><div class="chev">▾</div></div>
+        <div class="step-b"><div class="step-in">
+          <div class="cb"><div class="cb-head h-browser"><span class="where">🌐 GitHub</span><span class="what">make tests mandatory before merge</span></div>
+<pre><span class="c">Repo → Settings → Branches → Add ruleset</span>
+  ✓ Require a pull request before merging
+  ✓ Require status checks to pass → select "test"
+  ✓ Require review from code owners</pre></div>
+          <div class="call call-coral"><span class="emoji">🛡️</span><div class="ctext"><strong>The non-negotiable rule</strong>Agents propose; humans approve. The pipeline runs the already-reviewed suite and never has unattended write access. Required checks make the test pass mandatory before any merge.</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="sec" id="roadmap">
+    <div class="sh"><div class="n">06 / ROADMAP</div><h2>5-week rollout plan</h2><p>Each week ends with a working capability. Manual QA engineers contribute from week one — no big-bang “learn to code” cliff.</p></div>
+    <div class="rm">
+      <div class="rmi"><div class="rmd" style="background:var(--amber)">W1</div><div class="rmc"><div class="wk" style="color:var(--amber-deep)">Week 1 · Foundation</div><h3>Playwright basics</h3><ul><li>Install the base programs (Setup 1–3)</li><li>Write 5 manual tests on your top flow</li><li>Open your first Allure report</li></ul><span class="outcome" style="background:var(--amber-soft); color:#b46a00;">✓ A green suite running locally</span></div></div>
+      <div class="rmi"><div class="rmd" style="background:var(--coral)">W2</div><div class="rmc"><div class="wk" style="color:var(--coral)">Week 2 · Agents on</div><h3>Turn on the three agents</h3><ul><li>Run <span class="inline-code">init-agents --loop=claude</span></li><li>Plan + generate one feature in plain English</li><li>Practise reviewing test-case Markdown</li></ul><span class="outcome" style="background:var(--coral-soft); color:#d4522e;">✓ First AI-generated test merged</span></div></div>
+      <div class="rmi"><div class="rmd" style="background:var(--violet)">W3</div><div class="rmc"><div class="wk" style="color:var(--violet)">Week 3 · RAG live</div><h3>Specs feed the Planner</h3><ul><li>Drop PRDs into <span class="inline-code">/specs</span>, index them</li><li>Run the full Demo Program end-to-end</li><li>Compare AI test cases with &amp; without RAG</li></ul><span class="outcome" style="background:var(--violet-soft); color:var(--violet);">✓ Docs → test cases working</span></div></div>
+      <div class="rmi"><div class="rmd" style="background:var(--teal)">W4</div><div class="rmc"><div class="wk" style="color:#0d8a73">Week 4 · Heal + CI</div><h3>Automate &amp; govern</h3><ul><li>Break a selector on purpose, run the Healer</li><li>Add GitHub Actions with required checks</li><li>Agree the <span class="inline-code">data-testid</span> policy with devs</li></ul><span class="outcome" style="background:var(--teal-soft); color:#0d8a73;">✓ Tests run on every pull request</span></div></div>
+      <div class="rmi"><div class="rmd" style="background:var(--blue)">W5</div><div class="rmc"><div class="wk" style="color:var(--blue)">Week 5+ · Scale &amp; upgrade</div><h3>Trust, trend, expand</h3><ul><li>Add flaky-trend tracking (TestDino)</li><li>Trial a Hybrid tool (Stagehand) on the worst page</li><li>Roll the plain-English workflow team-wide</li></ul><span class="outcome" style="background:var(--blue-soft); color:var(--blue);">✓ QAmber AI across the whole team</span></div></div>
+    </div>
+  </div>
+
+  <!-- TOOLS & LINKS -->
+  <div class="sec" id="tools">
+    <div class="sh"><div class="n">07 / TOOLS &amp; LINKS</div><h2>Everything in the stack</h2><p>What each tool does, how to install it, and where the official docs live.</p></div>
+    <div class="tools">
+      <div class="tool"><div class="tool-h"><div class="ti">🎭</div><div><div class="nm">Playwright<span class="badge b-core">CORE</span></div><div class="cat">runner + native agents</div></div></div><p>The test runner and built-in Planner, Generator, and Healer agents. The foundation everything orbits.</p><div class="inst">npm i -D @playwright/test@latest</div><a href="https://playwright.dev" target="_blank">playwright.dev →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🤖</div><div><div class="nm">Claude Code<span class="badge b-core">DRIVER</span></div><div class="cat">LLM loop in VS Code</div></div></div><p>Drives the agents in natural language inside VS Code. Reads plans, writes tests, runs &amp; heals.</p><div class="inst">init-agents --loop=claude</div><a href="https://www.anthropic.com/claude-code" target="_blank">anthropic.com/claude-code →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🔌</div><div><div class="nm">Playwright MCP<span class="badge b-core">AUTO</span></div><div class="cat">AI ↔ browser bridge</div></div></div><p>Secure protocol that lets the AI drive a real browser. Auto-configured into <span class="inline-code">.mcp.json</span>.</p><div class="inst">configured automatically ✓</div><a href="https://github.com/microsoft/playwright-mcp" target="_blank">github.com/microsoft/playwright-mcp →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🦜</div><div><div class="nm">LangChain + Chroma<span class="badge b-core">RAG</span></div><div class="cat">spec retrieval</div></div></div><p>Indexes PRDs and feeds relevant requirements into the Planner. Local embeddings keep it free.</p><div class="inst">pip install langchain chromadb</div><a href="https://python.langchain.com" target="_blank">python.langchain.com →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">📊</div><div><div class="nm">Allure<span class="badge b-core">REPORTS</span></div><div class="cat">dashboards</div></div></div><p>Visual reports with screenshots, video, and trends — the audit trail for AI-generated tests.</p><div class="inst">npm i -D allure-playwright</div><a href="https://allurereport.org" target="_blank">allurereport.org →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🚀</div><div><div class="nm">GitHub Actions<span class="badge b-core">CI/CD</span></div><div class="cat">automation</div></div></div><p>Runs the reviewed suite on every push and pull request. Publishes reports to GitHub Pages.</p><div class="inst">free with GitHub</div><a href="https://docs.github.com/en/actions" target="_blank">docs.github.com/actions →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🐙</div><div><div class="nm">GitHub Copilot<span class="badge b-opt">ALT</span></div><div class="cat">alt AI driver</div></div></div><p>Alternative to Claude Code, inside VS Code. Use <span class="inline-code">--loop=vscode</span> and Copilot Chat.</p><div class="inst">init-agents --loop=vscode</div><a href="https://github.com/features/copilot" target="_blank">github.com/features/copilot →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">📈</div><div><div class="nm">TestDino<span class="badge b-opt">TRENDS</span></div><div class="cat">flaky-test insight</div></div></div><p>Tracks whether AI-generated and healed tests stay reliable over time. Add once past ~50 tests.</p><div class="inst">SaaS — connect your CI</div><a href="https://testdino.com" target="_blank">testdino.com →</a></div>
+      <div class="tool"><div class="tool-h"><div class="ti">🥷</div><div><div class="nm">Stagehand<span class="badge b-up">UPGRADE</span></div><div class="cat">hybrid AI steps</div></div></div><p>Mix deterministic Playwright with AI-driven steps — the surgical upgrade for fragile pages.</p><div class="inst">npm i @browserbasehq/stagehand</div><a href="https://www.stagehand.dev" target="_blank">stagehand.dev →</a></div>
+    </div>
+    <div class="sh" style="margin-top:38px; margin-bottom:16px;"><h2 style="font-size:24px;">📚 Learning links</h2></div>
+    <div class="links">
+      <a class="link" href="https://playwright.dev/docs/test-agents" target="_blank"><div class="i">🎭</div><div class="nm">Playwright Test Agents</div><div class="u">playwright.dev/docs/test-agents</div></a>
+      <a class="link" href="https://playwright.dev/docs/intro" target="_blank"><div class="i">📖</div><div class="nm">Playwright Intro</div><div class="u">playwright.dev/docs/intro</div></a>
+      <a class="link" href="https://playwright.dev/docs/codegen" target="_blank"><div class="i">⏺️</div><div class="nm">Playwright Codegen</div><div class="u">playwright.dev/docs/codegen</div></a>
+      <a class="link" href="https://python.langchain.com/docs/tutorials/rag" target="_blank"><div class="i">🦜</div><div class="nm">LangChain RAG Tutorial</div><div class="u">python.langchain.com/docs/tutorials/rag</div></a>
+      <a class="link" href="https://www.trychroma.com/docs" target="_blank"><div class="i">🗃️</div><div class="nm">ChromaDB Docs</div><div class="u">trychroma.com/docs</div></a>
+      <a class="link" href="https://allurereport.org/docs/playwright" target="_blank"><div class="i">📊</div><div class="nm">Allure + Playwright</div><div class="u">allurereport.org/docs/playwright</div></a>
+      <a class="link" href="https://docs.github.com/en/actions/quickstart" target="_blank"><div class="i">🚀</div><div class="nm">Actions Quickstart</div><div class="u">docs.github.com/actions/quickstart</div></a>
+      <a class="link" href="https://docs.github.com/en/actions/security-guides/encrypted-secrets" target="_blank"><div class="i">🔒</div><div class="nm">GitHub Secrets</div><div class="u">docs.github.com/.../encrypted-secrets</div></a>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="sec" id="cheat">
+    <div class="sh"><div class="n">08 / CHEAT SHEET</div><h2>Copy-paste command reference</h2><p>Everything you'll reach for daily, grouped by where it runs. Each card's heading colour matches the location key at the top.</p></div>
+    <div class="cheat">
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>🎭 Playwright</h3>
+<pre><span class="cmd">npm i</span> -D @playwright/test@latest
+<span class="cmd">npx playwright install</span>
+<span class="cmd">npx playwright test</span>
+<span class="cmd">npx playwright test</span> amazon-cart
+<span class="cmd">npx playwright test</span> --headed
+<span class="cmd">npx playwright test</span> --debug
+<span class="cmd">npx playwright show-report</span>
+<span class="cmd">npx playwright codegen</span> amazon.com</pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>🤖 Agents &amp; MCP</h3>
+<pre><span class="cmd">npx playwright init-agents</span> --loop=claude
+<span class="cmd">npx playwright init-agents</span> --loop=vscode
+<span class="c"># re-run after every PW upgrade</span>
+<span class="cmd">npx playwright</span> --version</pre></div>
+      <div class="cheat-c chat"><h3><span class="dot" style="background:var(--loc-chat)"></span>💬 Plain-English prompts</h3>
+<pre><span class="nlp">Use the planner. Read the indexed
+specs and write test cases for
+[feature] in test-plans/[feature].md
+
+Use the generator on
+test-plans/[feature].md
+
+Run the [feature] tests, heal any
+selector breakage, flag real bugs</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>🧠 RAG</h3>
+<pre><span class="cmd">pip install</span> langchain chromadb
+<span class="cmd">pip install</span> sentence-transformers
+<span class="cmd">python</span> rag/index_specs.py
+<span class="c"># re-index when specs change</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>📊 Allure</h3>
+<pre><span class="cmd">npm i</span> -D allure-playwright
+<span class="cmd">npx playwright test</span>
+<span class="cmd">npx allure generate</span> allure-results --clean
+<span class="cmd">npx allure open</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>🚀 Git &amp; CI</h3>
+<pre><span class="cmd">git init</span>
+<span class="cmd">git add</span> . && <span class="cmd">git commit</span> -m <span class="str">"msg"</span>
+<span class="cmd">git push</span> -u origin main
+<span class="c"># pipeline runs on push/PR</span>
+<span class="cmd">git pull</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-file)"></span>🎯 Stable selectors</h3>
+<pre>page.<span class="fn">getByRole</span>(<span class="str">'button'</span>)   <span class="c">// best</span>
+page.<span class="fn">getByTestId</span>(<span class="str">'submit'</span>)  <span class="c">// best</span>
+page.<span class="fn">getByText</span>(<span class="str">'Login'</span>)
+page.<span class="fn">getByLabel</span>(<span class="str">'Email'</span>)
+page.<span class="fn">getByPlaceholder</span>(<span class="str">'…'</span>)
+page.<span class="fn">locator</span>(<span class="str">'#id'</span>)        <span class="c">// fragile</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-term)"></span>🖥 First-time checks</h3>
+<pre><span class="cmd">node</span> --version    <span class="c"># v20+</span>
+<span class="cmd">python</span> --version  <span class="c"># 3.11+</span>
+<span class="cmd">code</span> --version    <span class="c"># 1.105+</span></pre></div>
+      <div class="cheat-c"><h3><span class="dot" style="background:var(--loc-vscode)"></span>✅ Common assertions</h3>
+<pre><span class="fn">expect</span>(page).<span class="fn">toHaveURL</span>(/x/);
+<span class="fn">expect</span>(loc).<span class="fn">toBeVisible</span>();
+<span class="fn">expect</span>(loc).<span class="fn">toHaveText</span>(<span class="str">'Hi'</span>);
+<span class="fn">expect</span>(loc).<span class="fn">toHaveCount</span>(<span class="num">3</span>);
+<span class="fn">expect</span>(loc).<span class="fn">toBeEnabled</span>();</pre></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-b').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  // land on the section content (just under the sticky nav), not the hero
+  const nav=document.querySelector('.nav');
+  const target=nav ? nav.offsetTop : 0;
+  if(Math.abs(window.scrollY-target)>4) window.scrollTo({top:target,behavior:'smooth'});
+  if(id==='arch'){ resetSim(); setTimeout(runSim, 500); }
+}
+function tg(id){
+  const el=document.getElementById(id);
+  const open=el.classList.contains('open');
+  el.closest('.steps').querySelectorAll('.step').forEach(s=>s.classList.remove('open'));
+  if(!open) el.classList.add('open');
+}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+
+/* ===== ARCHITECTURE SIMULATION v2 ===== */
+const SIM = [
+  {id:'L0', icon:'📄', tag:'requirement.md', msg:'Ingesting requirement documents…',
+   logs:[['','loading specs/checkout-flow.md (2.1 KB)'],['ok','4 documents ingested from /specs']]},
+  {id:'L1', icon:'🧠', tag:'+ retrieved context', msg:'RAG: chunk → embed → store → retrieve…',
+   logs:[['','splitting into 38 chunks (900 chars, 150 overlap)'],['ai','embedding with all-MiniLM-L6-v2 → ChromaDB'],['ok','top-5 relevant requirements retrieved']]},
+  {id:'L2', icon:'🎭', tag:'test-plan.md', msg:'Planner agent: writing the test plan…',
+   logs:[['ai','planner exploring app via Playwright MCP'],['','drafting Gherkin: 6 scenarios, 2 edge cases'],['warn','→ awaiting human review of test-plan.md']]},
+  {id:'L3', icon:'⚙️', tag:'amazon-cart.spec.ts', msg:'Generator agent: producing Playwright code…',
+   logs:[['ai','generator converting plan → TypeScript'],['','validating selectors live: getByRole, getByPlaceholder'],['ok','tests/amazon-cart.spec.ts written (112 lines)']]},
+  {id:'L4', icon:'🔧', tag:'results: 5✓ 1🩹', msg:'Healer agent: running & self-healing…', heal:true,
+   logs:[['','npx playwright test → 5 passed, 1 failed'],['err','✗ "Add to Cart" selector not found'],['ai','healer re-inspecting DOM… new locator found'],['ok','re-run → 6/6 green (genuine bugs: 0)']]},
+  {id:'L5', icon:'🚀', tag:'pipeline #142 ✓', msg:'CI/CD: executing the suite on the pipeline…',
+   logs:[['','push → GitHub Actions: install, test, report'],['ok','required check "test" passed — merge unblocked']]},
+  {id:'L6', icon:'📊', tag:'report.html', msg:'Publishing the Allure report ✓',
+   logs:[['ok','Allure published to GitHub Pages'],['ai','engine idle — watching for the next change…']]},
+];
+let simTimer=null, simChipTimers=[], simRunning=false;
+function clearChipTimers(){ simChipTimers.forEach(t=>clearTimeout(t)); simChipTimers=[]; }
+function logLine(type,text){
+  const log=document.getElementById('simLog'); if(!log) return;
+  const ln=document.createElement('span'); ln.className='ln'+(type?' '+type:'');
+  ln.textContent=text;
+  log.appendChild(ln);
+  while(log.children.length>40) log.removeChild(log.firstChild);
+  log.scrollTop=log.scrollHeight;
+}
+function resetSim(){
+  if(simTimer){clearTimeout(simTimer); simTimer=null;}
+  clearChipTimers();
+  simRunning=false;
+  SIM.forEach(s=>{
+    const el=document.getElementById(s.id);
+    if(el){
+      el.classList.remove('firing','done');
+      el.querySelectorAll('.inside .chip').forEach(c=>c.classList.remove('hot','done-chip'));
+    }
+  });
+  const he=document.getElementById('healEvent');
+  if(he){he.classList.remove('show','healed'); const hb=document.getElementById('healBug'); if(hb) hb.textContent='🐛'; const hm=document.getElementById('healMsg'); if(hm) hm.textContent='selector drift detected — locating new element…';}
+  const dots=document.getElementById('simDots'); if(dots){dots.innerHTML=SIM.map(()=>'<i></i>').join('');}
+  const fill=document.getElementById('pipeFill'); if(fill) fill.style.height='0';
+  const tok=document.getElementById('simToken'); if(tok){tok.style.top='8px'; tok.textContent='📄';}
+  const tt=document.getElementById('tokTag'); if(tt){tt.style.top='8px'; tt.classList.remove('show');}
+  const btn=document.getElementById('simBtn'); if(btn) btn.textContent='▶ Run simulation';
+  const st=document.getElementById('simStatus'); if(st) st.innerHTML='Ready — press <b>Run simulation</b> to send a document through the engine.';
+}
+function runSim(){
+  resetSim();
+  simRunning=true;
+  const log=document.getElementById('simLog'); if(log) log.innerHTML='';
+  logLine('','qamber engine start — new requirement received');
+  const btn=document.getElementById('simBtn'); if(btn) btn.textContent='● Running…';
+  const dots=document.getElementById('simDots').children;
+  const pipe=document.getElementById('pipe');
+  const fill=document.getElementById('pipeFill');
+  const tok=document.getElementById('simToken');
+  const tt=document.getElementById('tokTag');
+  const STAGE_MS=2350;
+  let i=0;
+  function stepFn(){
+    if(i>0){
+      const prevStage=SIM[i-1];
+      const prev=document.getElementById(prevStage.id);
+      if(prev){
+        prev.classList.remove('firing');
+        prev.classList.add('done');
+        prev.querySelectorAll('.inside .chip').forEach(c=>{c.classList.remove('hot'); c.classList.add('done-chip');});
+      }
+    }
+    if(i>=SIM.length){
+      document.getElementById('simStatus').innerHTML='<b>Done.</b> &nbsp;Requirement → planned → coded → healed → shipped → reported. ✓';
+      if(btn) btn.textContent='↻ Replay simulation';
+      simRunning=false;
+      simTimer=setTimeout(()=>{ if(!simRunning) runSim(); }, 5200);
+      return;
+    }
+    const stage=SIM[i];
+    const el=document.getElementById(stage.id);
+    el.classList.add('firing');
+    document.getElementById('simStatus').innerHTML='<b>'+(i+1)+'/'+SIM.length+'</b> &nbsp;'+stage.msg;
+    if(dots[i]) dots[i].classList.add('on');
+    // move token + artifact tag + fill
+    const top = el.offsetTop + 16;
+    tok.style.top = top + 'px';
+    tok.textContent = stage.icon;
+    if(tt){ tt.style.top = top + 'px'; tt.textContent = stage.tag; tt.classList.add('show'); }
+    fill.style.height = Math.min(100, (top/pipe.scrollHeight)*100 + 9) + '%';
+    // chip-by-chip internal activity
+    const chips = el.querySelectorAll('.inside .chip');
+    chips.forEach((c,ci)=>{
+      simChipTimers.push(setTimeout(()=>{
+        chips.forEach(x=>x.classList.remove('hot'));
+        c.classList.add('hot');
+      }, 260 + ci*(STAGE_MS-500)/Math.max(chips.length,1)));
+    });
+    // console logs spread across the stage
+    stage.logs.forEach((l,li)=>{
+      simChipTimers.push(setTimeout(()=>logLine(l[0],l[1]), 200 + li*(STAGE_MS-400)/stage.logs.length));
+    });
+    // the Healer's self-heal moment
+    if(stage.heal){
+      const he=document.getElementById('healEvent');
+      if(he){
+        simChipTimers.push(setTimeout(()=>he.classList.add('show'), 350));
+        simChipTimers.push(setTimeout(()=>{
+          he.classList.add('healed');
+          const hb=document.getElementById('healBug'); if(hb) hb.textContent='✅';
+          const hm=document.getElementById('healMsg'); if(hm) hm.textContent='selector updated → re-run green. genuine bug? would be flagged, not hidden.';
+        }, STAGE_MS-650));
+      }
+    }
+    i++;
+    simTimer=setTimeout(stepFn, STAGE_MS);
+  }
+  stepFn();
+}
+
+/* ===== AI BUG-HUNT BACKGROUND ===== */
+(function(){
+  const field=document.getElementById('bugField');
+  if(!field) return;
+  const BUGS=['🐛','🪲','🐞','🦗'];
+  const TAGS=['BUG DETECTED','SELECTOR DRIFT','FLAKY TEST','REGRESSION','NULL REF','EDGE CASE'];
+  const MAX=7;
+  function spawnBug(){
+    if(document.hidden){ setTimeout(spawnBug, 2000); return; }
+    if(field.children.length>=MAX){ setTimeout(spawnBug, 1400); return; }
+    const b=document.createElement('div'); b.className='bug';
+    const emoji=document.createElement('span'); emoji.className='bug-emoji';
+    emoji.textContent=BUGS[Math.floor(Math.random()*BUGS.length)];
+    const lock=document.createElement('span'); lock.className='lock';
+    const tag=document.createElement('span'); tag.className='tagline';
+    tag.textContent=TAGS[Math.floor(Math.random()*TAGS.length)];
+    const pop=document.createElement('span'); pop.className='pop';
+    b.appendChild(lock); b.appendChild(tag); b.appendChild(pop); b.appendChild(emoji);
+    // random start + drift vector (kept near edges so the brand stays readable)
+    const edge=Math.random();
+    let x,y;
+    if(edge<0.4){ x=Math.random()*22; y=Math.random()*90; }            // left band
+    else if(edge<0.8){ x=78+Math.random()*20; y=Math.random()*90; }    // right band
+    else { x=Math.random()*100; y=78+Math.random()*18; }               // bottom band
+    b.style.left=x+'%'; b.style.top=y+'%';
+    const dur=7+Math.random()*5;
+    b.style.setProperty('--dur',dur+'s');
+    b.style.setProperty('--dx',(Math.random()*220-110)+'px');
+    b.style.setProperty('--dy',(Math.random()*140-70)+'px');
+    b.style.fontSize=(15+Math.random()*9)+'px';
+    field.appendChild(b);
+    requestAnimationFrame(()=>b.classList.add('alive'));
+    // AI identifies the bug mid-flight…
+    const detectAt=1200+Math.random()*2600;
+    setTimeout(()=>{ if(b.isConnected) b.classList.add('detected'); }, detectAt);
+    // …then heals it (✓ pop)
+    setTimeout(()=>{
+      if(!b.isConnected) return;
+      const t=b.querySelector('.tagline'); if(t) t.textContent='✓ HEALED';
+      b.classList.add('fixed');
+      setTimeout(()=>b.remove(), 850);
+    }, detectAt+1100+Math.random()*900);
+    // safety cleanup
+    setTimeout(()=>{ if(b.isConnected) b.remove(); }, dur*1000+1000);
+    setTimeout(spawnBug, 900+Math.random()*1300);
+  }
+  // a few staggered spawners for a lively field
+  spawnBug(); setTimeout(spawnBug, 700); setTimeout(spawnBug, 1500);
+})();
+
+/* hero sparks */
+(function(){
+  const hero=document.getElementById('hero');
+  if(!hero) return;
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span'); s.className='spark';
+    const sz=Math.random()*3+1;
+    s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%';
+    s.style.animationDelay=(Math.random()*3.5)+'s';
+    hero.appendChild(s);
+  }
+})();
+
+tg('s1');
+window.addEventListener('load', ()=>setTimeout(runSim, 700));
+</script>
+</body>
+</html>
